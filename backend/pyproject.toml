@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "share-text-backend"
+version = "0.1.0"
+description = "FastAPI backend for the Share Text collaborative editor"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "argon2-cffi==25.1.0",
+  "fastapi==0.135.3",
+  "pycrdt==0.12.50",
+  "pycrdt-websocket==0.16.0",
+  "pyjwt==2.12.1",
+  "slowapi==0.1.9",
+  "sqlmodel==0.0.37",
+  "uvicorn[standard]==0.42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx==0.28.1",
+  "pytest==9.0.2",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
